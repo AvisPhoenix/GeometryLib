@@ -1,0 +1,48 @@
+# .clangd - Configuration for the Clangd Language Server
+# This file improves the C++ development experience by configuring compile flags,
+# enabling static analysis (Clang-Tidy), background indexing, and rich inlay hints.
+
+CompileFlags:
+  # Tell clangd to look for compile_commands.json in the build directory
+  CompilationDatabase: "build"
+
+  # Fallback compile flags to use if compile_commands.json is missing or doesn't cover a file
+  Add:
+    - "-std=c++20"
+    - "-Wall"
+    - "-Wextra"
+    - "-Wpedantic"
+    - "-Wno-unused-parameter"
+    - "-Iinclude"
+
+Diagnostics:
+  # Enable unused include detection to keep dependencies clean
+  UnusedIncludes: Strict
+
+  # Configure Clang-Tidy for inline static analysis
+  ClangTidy:
+    Add:
+      - "bugprone-*"
+      - "performance-*"
+      - "readability-*"
+      - "modernize-*"
+      - "misc-*"
+    Remove:
+      # Exclude trailing return type check as it's highly opinionated
+      - "modernize-use-trailing-return-type"
+      # Exclude copy-by-value-and-move warnings if they conflict with specific template optimizations
+      - "modernize-pass-by-value"
+      # Exclude readability-magic-numbers to avoid warnings on geometric constants (e.g., 0.0, 1.0, 2.0)
+      - "readability-magic-numbers"
+
+Index:
+  # Index the codebase in the background for fast symbol search, go-to-definition, and refactoring
+  Background: Build
+
+InlayHints:
+  # Enable inline type and parameter hints to improve readability of complex templates and function calls
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+  TypeNameLimit: 24

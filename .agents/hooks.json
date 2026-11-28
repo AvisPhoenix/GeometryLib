@@ -1,0 +1,15 @@
+{
+  "strict-compile-enforcer": {
+    "PreToolUse": [
+      {
+        "matcher": "execute_bash|run_command|terminal",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./compile.sh --update"
+          }
+        ]
+      }
+    ]
+  }
+}
