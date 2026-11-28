@@ -34,7 +34,9 @@ jobs:
         run: npm ci
 
       - name: Run Doxygen XML extraction
-        run: doxygen docs/Doxyfile
+        run: |
+            mkdir -p build/docs
+            doxygen docs/Doxyfile
         # Fail if Doxygen emits undocumented-element warnings
         env:
           DOXYGEN_QUIET: "NO"
